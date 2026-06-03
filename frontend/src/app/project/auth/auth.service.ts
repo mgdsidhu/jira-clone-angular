@@ -3,7 +3,6 @@ import { HttpClient } from '@angular/common/http';
 import { AuthStore } from './auth.store';
 import { JUser } from '@trungk18/interface/user';
 import { map, finalize, catchError } from 'rxjs/operators';
-import { ThrowStmt } from '@angular/compiler';
 import { of } from 'rxjs';
 
 @Injectable({ providedIn: 'root' })

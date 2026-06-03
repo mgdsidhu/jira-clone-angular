@@ -1,5 +1,5 @@
-import { Component, OnInit, Output, EventEmitter } from '@angular/core';
-import { NzModalRef } from 'ng-zorro-antd/modal';
+import { Component, OnInit, EventEmitter, Inject } from '@angular/core';
+import { NzModalRef, NZ_MODAL_DATA } from 'ng-zorro-antd/modal';
 import { DeleteIssueModel } from '@trungk18/interface/ui-model/delete-issue-model';
 
 @Component({
@@ -9,10 +9,15 @@ import { DeleteIssueModel } from '@trungk18/interface/ui-model/delete-issue-mode
 })
 export class IssueDeleteModalComponent implements OnInit {
   issueId: string;
+  onDelete: EventEmitter<DeleteIssueModel>;
 
-  onDelete = new EventEmitter<DeleteIssueModel>();
-
-  constructor(private _modalRef: NzModalRef) {}
+  constructor(
+    private _modalRef: NzModalRef,
+    @Inject(NZ_MODAL_DATA) private modalData: any
+  ) {
+    this.issueId = this.modalData.issueId;
+    this.onDelete = this.modalData.onDelete;
+  }
 
   ngOnInit(): void {}
 

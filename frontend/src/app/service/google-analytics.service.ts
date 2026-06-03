@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-declare var gtag: any;
+declare let gtag: any;
 const GOOGLE_ANALYTICS_ID = 'UA-80363801-4';
 @Injectable({
   providedIn: 'root'

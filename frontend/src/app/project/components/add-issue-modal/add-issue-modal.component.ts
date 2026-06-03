@@ -11,7 +11,7 @@ import { untilDestroyed, UntilDestroy } from '@ngneat/until-destroy';
 import { Observable } from 'rxjs';
 import { JUser } from '@trungk18/interface/user';
 import { tap } from 'rxjs/operators';
-import { until } from 'protractor';
+
 
 @Component({
   selector: 'add-issue-modal',
@@ -41,7 +41,7 @@ export class AddIssueModalComponent implements OnInit {
     this.reporterUsers$ = this._projectQuery.users$.pipe(
       untilDestroyed(this),
       tap((users) => {
-        let [user] = users;
+        const [user] = users;
         if (user) {
           this.f.reporterId.patchValue(user.id);
         }
@@ -66,7 +66,7 @@ export class AddIssueModalComponent implements OnInit {
     if (this.issueForm.invalid) {
       return;
     }
-    let issue: JIssue = {
+    const issue: JIssue = {
       ...this.issueForm.getRawValue(),
       id: IssueUtil.getRandomId(),
       status: IssueStatus.BACKLOG

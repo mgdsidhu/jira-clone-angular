@@ -4,7 +4,7 @@ import { Query } from '@datorama/akita';
 
 @Injectable({ providedIn: 'root' })
 export class AuthQuery extends Query<AuthState> {
-  constructor(protected store: AuthStore) {
+  constructor(protected override store: AuthStore) {
     super(store);
   }
 

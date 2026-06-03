@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, SimpleChanges, ViewEncapsulation } from '@angular/core';
+import { Component, Input, OnChanges, SimpleChanges, ViewEncapsulation, OnInit } from '@angular/core';
 import { JIssue } from '@trungk18/interface/issue';
 import { FormControl } from '@angular/forms';
 import { quillConfiguration } from '@trungk18/project/config/editor';
@@ -10,7 +10,7 @@ import { ProjectService } from '@trungk18/project/state/project/project.service'
   styleUrls: ['./issue-description.component.scss'],
   encapsulation: ViewEncapsulation.None
 })
-export class IssueDescriptionComponent implements OnChanges {
+export class IssueDescriptionComponent implements OnChanges, OnInit {
   @Input() issue: JIssue;
   descriptionControl: FormControl;
   editorOptions = quillConfiguration;
@@ -20,7 +20,7 @@ export class IssueDescriptionComponent implements OnChanges {
   constructor(private _projectService: ProjectService) {}
 
   ngOnChanges(changes: SimpleChanges): void {
-    let issueChange = changes.issue;
+    const issueChange = changes.issue;
     if (issueChange.currentValue !== issueChange.previousValue) {
       this.descriptionControl = new FormControl(this.issue.description);
     }
