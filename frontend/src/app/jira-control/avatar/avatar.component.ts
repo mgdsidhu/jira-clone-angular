@@ -5,7 +5,7 @@ import { Component, OnInit, Input, OnChanges, SimpleChanges } from '@angular/cor
   templateUrl: './avatar.component.html',
   styleUrls: ['./avatar.component.scss']
 })
-export class AvatarComponent implements OnChanges {
+export class AvatarComponent implements OnChanges, OnInit {
   @Input() avatarUrl: string;
   @Input() name: string;
   @Input() size = 12;

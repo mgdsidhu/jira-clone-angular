@@ -4,7 +4,7 @@ import { FilterStore, FilterState } from './filter.store';
 
 @Injectable({ providedIn: 'root' })
 export class FilterQuery extends Query<FilterState> {
-  constructor(protected store: FilterStore) {
+  constructor(protected override store: FilterStore) {
     super(store);
   }
 

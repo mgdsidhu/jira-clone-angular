@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
+import { Component, Input, OnChanges, SimpleChanges, OnInit } from '@angular/core';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { JIssue } from '@trungk18/interface/issue';
 import { IssuePriorityIcon } from '@trungk18/interface/issue-priority-icon';
@@ -14,7 +14,7 @@ import { IssueModalComponent } from '../issue-modal/issue-modal.component';
   styleUrls: ['./issue-card.component.scss']
 })
 @UntilDestroy()
-export class IssueCardComponent implements OnChanges {
+export class IssueCardComponent implements OnChanges, OnInit {
   @Input() issue: JIssue;
   assignees: JUser[];
   issueTypeIcon: string;
@@ -29,7 +29,7 @@ export class IssueCardComponent implements OnChanges {
   }
 
   ngOnChanges(changes: SimpleChanges): void {
-    let issueChange = changes.issue;
+    const issueChange = changes.issue;
     if (issueChange?.currentValue !== issueChange.previousValue) {
       this.issueTypeIcon = IssueUtil.getIssueTypeIcon(this.issue.type);
       this.priorityIcon = IssueUtil.getIssuePriorityIcon(this.issue.priority);
@@ -42,7 +42,7 @@ export class IssueCardComponent implements OnChanges {
       nzWidth: 1040,
       nzClosable: false,
       nzFooter: null,
-      nzComponentParams: {
+      nzData: {
         issue$: this._projectQuery.issueById$(issueId)
       }
     });

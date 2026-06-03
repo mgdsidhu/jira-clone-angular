@@ -30,7 +30,7 @@ export class IssueDetailComponent implements OnInit {
       nzStyle: {
         top: "140px"
       },
-      nzComponentParams: {
+      nzData: {
         issueId: this.issue.id,
         onDelete: this.onDelete                
       }      
